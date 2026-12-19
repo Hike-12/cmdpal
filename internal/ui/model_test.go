@@ -80,6 +80,26 @@ func TestSaveCustomCommand(t *testing.T) {
 	}
 }
 
+func TestCtrlSpaceCyclesFiles(t *testing.T) {
+	m := fixture(t)
+	m.suggestions["file"] = []string{"intro.mp4", "orbit take.mov"}
+	keys(m, "/", "compress")
+	m.Update(tea.KeyMsg{Type: tea.KeyTab})
+	for _, key := range []tea.KeyMsg{
+		{Type: tea.KeyCtrlAt},
+		{Type: tea.KeyRunes, Runes: []rune{0}},
+	} {
+		m.Update(key)
+		if !strings.Contains(m.View(), "ffmpeg -n -i 'orbit take.mov'") {
+			t.Fatal(m.View())
+		}
+		m.Update(key)
+		if !strings.Contains(m.View(), "ffmpeg -n -i intro.mp4") {
+			t.Fatal(m.View())
+		}
+	}
+}
+
 func TestLayoutFits(t *testing.T) {
 	m := fixture(t)
 	for _, size := range []tea.WindowSizeMsg{{Width: 36, Height: 16}, {Width: 64, Height: 22}, {Width: 84, Height: 24}, {Width: 130, Height: 34}} {

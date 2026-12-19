@@ -33,7 +33,7 @@ From a local checkout, run `go install .`. Add the directory printed by `go env 
 
 Run `cmdpal` in a folder with a video. Press `/` and type `compress`. The inspector shows the FFmpeg command and explains its flags.
 
-Press **Tab** to focus the file, then **Ctrl+Space** to cycle through files. Tab again to edit the quality setting and output name. Check the preview, then press **Esc** and **c** to copy the command, or **Enter** to run it with FFmpeg installed.
+Press **Tab** to focus the file. Press **Ctrl+U** to clear it and type a filename, including any spaces. Tab again to edit the quality setting and output name. Check the preview, then press **Esc** and **c** to copy the command, or **Enter** to run it with FFmpeg installed.
 
 ## Shortcuts
 
@@ -44,7 +44,7 @@ Git, Node, Go, Rust, Docker, Python, and Make markers pin relevant recipes above
 | Filter recipes | `/`, then type | Click the search bar |
 | Choose a recipe | Up or Down | Click a recipe or scroll the list |
 | Edit an argument | Tab or Shift+Tab | Click its field |
-| Cycle live suggestions | Ctrl+Space in a field | |
+| Cycle live suggestions (source builds after v0.1.0) | Ctrl+Space in a field | |
 | Read more of the inspector | Page Up or Page Down | Scroll over the inspector |
 | Copy the command | `c` from the list | **Copy** |
 | Run the command | Enter | **Run Command** |

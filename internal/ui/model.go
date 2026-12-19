@@ -432,7 +432,7 @@ func (m *Model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 			return m, nil
 		case "enter":
 			return m, m.action("run")
-		case "ctrl+space":
+		case "ctrl+space", "ctrl+@", "\x00": // Ctrl+Space sends NUL, sometimes as a Windows rune.
 			m.cycleSuggestion()
 			return m, nil
 		}
