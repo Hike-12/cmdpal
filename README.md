@@ -1,6 +1,6 @@
 # cmdpal
 
-**A command palette for your terminal.** Search by task, read what each flag does, and fill in the arguments. The command updates as you type. Copy it or run it in your shell.
+**A command palette for your terminal.** Know what you want to do but can't remember the flags? Search by task, see what each flag does, and fill in the arguments. The command updates as you type. Copy it or run it in your shell.
 
 [Download cmdpal](https://github.com/Hike-12/cmdpal/releases/latest) · [Keyboard shortcuts](#shortcuts) · [Custom commands](#custom-commands)
 
@@ -8,7 +8,7 @@
 
 ## Install
 
-**No Go installation required.** Pick a [release](https://github.com/Hike-12/cmdpal/releases/latest) for your computer. Choose `amd64` for Intel or AMD and `arm64` for Apple silicon or other ARM64 devices.
+**You don't need Go to run cmdpal.** Pick a [release](https://github.com/Hike-12/cmdpal/releases/latest) for your computer. Choose `amd64` for Intel or AMD and `arm64` for Apple silicon or other ARM64 devices.
 
 | System | Archive | After extracting |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ commands:
         description: Limit the number of commits.
 ```
 
-Write a placeholder where a shell argument belongs and leave it unquoted. cmdpal quotes the value for the selected shell. Omitted safety levels use `CAUTION`.
+Leave placeholders like `{{count}}` unquoted. cmdpal handles the quoting for your shell. If you leave out `safety`, it defaults to `CAUTION`.
 
 ## License
 
