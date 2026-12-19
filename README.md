@@ -1,30 +1,43 @@
-# codex-5 TUI · cmdpal
+# cmdpal
 
-A command palette for your terminal. Find a command, inspect its flags, and fill in the arguments before you run it.
+**A command palette for your terminal.** Search by task, read what each flag does, and fill in the arguments. The command updates as you type. Copy it or run it in your shell.
+
+[Download cmdpal](https://github.com/Hike-12/cmdpal/releases/latest) · [Keyboard shortcuts](#shortcuts) · [Custom commands](#custom-commands)
 
 ![cmdpal inspecting an interactive rebase in Windows Terminal](docs/palette.png)
 
 ## Install
 
-Download the archive for your OS and CPU from [GitHub Releases](https://github.com/Hike-12/cmdpal/releases), then put `cmdpal` or `cmdpal.exe` on your `PATH`. Releases include SHA-256 checksums.
+**No Go installation required.** Pick a [release](https://github.com/Hike-12/cmdpal/releases/latest) for your computer. Choose `amd64` for Intel or AMD and `arm64` for Apple silicon or other ARM64 devices.
 
-To build from this checkout with Go 1.24 or newer:
+| System | Archive | After extracting |
+| --- | --- | --- |
+| Windows | `windows_*.zip` | Open PowerShell in the extracted folder and run `.\cmdpal.exe`. |
+| macOS | `darwin_*.tar.gz` | Open Terminal in the extracted folder and run `./cmdpal`. |
+| Linux | `linux_*.tar.gz` | Run `./cmdpal` in the extracted folder. |
 
-```sh
-go install .
-```
+To run `cmdpal` from any project, move the executable to a directory on your `PATH`. Each release includes SHA-256 checksums.
 
-Add the directory printed by `go env GOBIN` to your `PATH`. When it is empty, use the `bin` directory under `go env GOPATH`.
-
-Install directly from GitHub with Go:
+<details>
+<summary>Install with Go 1.24 or newer</summary>
 
 ```sh
 go install github.com/Hike-12/cmdpal@latest
 ```
 
-## Use
+From a local checkout, run `go install .`. Add the directory printed by `go env GOBIN` to your `PATH`. When it is empty, use the `bin` directory under `go env GOPATH`.
 
-Run `cmdpal` in any project directory. Git, Node, Go, Rust, Docker, Python, and Make markers pin relevant recipes above the catalog. Recent Bash, Zsh, and PowerShell history can also move matching recipes to the top.
+</details>
+
+## Try it
+
+Run `cmdpal` in a folder with a video. Press `/` and type `compress`. The inspector shows the FFmpeg command and explains its flags.
+
+Press **Tab** to focus the file, then **Ctrl+Space** to cycle through files. Tab again to edit the quality setting and output name. Check the preview, then press **Esc** and **c** to copy the command, or **Enter** to run it with FFmpeg installed.
+
+## Shortcuts
+
+Git, Node, Go, Rust, Docker, Python, and Make markers pin relevant recipes above the catalog. Recent Bash, Zsh, and PowerShell history can also move matching recipes to the top.
 
 | Action | Keyboard | Mouse |
 | --- | --- | --- |
@@ -63,11 +76,6 @@ commands:
 
 Write a placeholder where a shell argument belongs and leave it unquoted. cmdpal quotes the value for the selected shell. Omitted safety levels use `CAUTION`.
 
-## Release
+## License
 
-A `v*` tag runs the tests on Windows, macOS, and Linux before GoReleaser publishes archives for amd64 and arm64.
-
-```sh
-git tag v0.1.0
-git push origin v0.1.0
-```
+[MIT](LICENSE)
